@@ -253,10 +253,10 @@ function frame(now) {
   drawWorld(ctx, race, cam, t);
   ctx.restore();
   if (race.state === 'title') drawTitle(ctx, race, t);
+  else if (race.state === 'results') drawResults(ctx, race);
   else {
     drawHud(ctx, race, t);
     if (race.state === 'countdown') drawCountdown(ctx, race);
-    if (race.state === 'results') drawResults(ctx, race);
   }
   requestAnimationFrame(frame);
 }

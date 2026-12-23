@@ -4,12 +4,12 @@ import { pointAt, nearest, ROAD_HALF, TRACK_LEN } from './track.js';
 export const RACERS = [
   { name: 'YOU', color: '#ffd23f', dark: '#c9930a', ai: false },
   { name: 'NOVA', color: '#ff5470', dark: '#b81f3d', ai: true },
-  { name: 'ORBIT', color: '#4cc9f0', dark: '#1d7ea6', ai: true },
+  { name: 'ORBIT', color: '#2b59c3', dark: '#173a85', ai: true },
   { name: 'PICO', color: '#80ed99', dark: '#2f9e57', ai: true },
   { name: 'VELA', color: '#b388ff', dark: '#6d3fd4', ai: true },
   { name: 'JUNO', color: '#ff9f45', dark: '#c4640f', ai: true },
   { name: 'MISO', color: '#f8f7ff', dark: '#8d99ae', ai: true },
-  { name: 'KESTREL', color: '#06d6a0', dark: '#04805f', ai: true },
+  { name: 'KESTREL', color: '#35d07f', dark: '#177a49', ai: true },
 ];
 
 export function makeKart(i) {

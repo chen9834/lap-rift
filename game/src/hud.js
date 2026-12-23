@@ -52,9 +52,6 @@ export function drawHud(ctx, race, t) {
     panel(ctx, VIEW.w / 2 - 470, VIEW.h - 74, 940, 54, 'rgba(8,60,70,0.88)');
     ctx.fillStyle = '#d9fbff'; ctx.font = '800 24px system-ui, sans-serif';
     ctx.fillText('WASD drive · SHIFT drift · SPACE item · chase the cyan GHOST, hit RIFT rings = BOOST', VIEW.w / 2, VIEW.h - 39);
-  } else if (race.state === 'race') {
-    ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '700 17px system-ui, sans-serif';
-    ctx.fillText('WASD drive · SHIFT drift · SPACE item', VIEW.w / 2, VIEW.h - 18);
   }
   if (race.banner && race.banner.until > t) drawBanner(ctx, race.banner.text, race.banner.color);
 }
@@ -130,40 +127,44 @@ function drawBanner(ctx, text, color = '#ffd23f') {
   ctx.textAlign = 'center';
   ctx.font = '900 64px system-ui, sans-serif';
   const w = ctx.measureText(text).width + 70;
-  panel(ctx, VIEW.w / 2 - w / 2, 150, w, 92, 'rgba(11,16,32,0.85)');
+  panel(ctx, VIEW.w / 2 - w / 2, 108, w, 84, 'rgba(11,16,32,0.85)');
   ctx.fillStyle = color;
-  ctx.fillText(text, VIEW.w / 2, 215);
+  ctx.fillText(text, VIEW.w / 2, 168);
   ctx.restore();
 }
 
 export function drawTitle(ctx, race, t) {
-  // Top banner, never covering the grid below it.
-  const grad = ctx.createLinearGradient(0, 0, 0, 300);
-  grad.addColorStop(0, 'rgba(5,10,26,0.92)');
-  grad.addColorStop(1, 'rgba(5,10,26,0)');
-  ctx.fillStyle = grad; ctx.fillRect(0, 0, VIEW.w, 300);
-  ctx.textAlign = 'center';
-  ctx.font = '900 104px system-ui, sans-serif';
+  // Solid title band, top 130px only: the grid and hero karts stay clear.
+  ctx.fillStyle = 'rgba(5,10,26,0.94)';
+  ctx.fillRect(0, 0, VIEW.w, 130);
   ctx.fillStyle = '#22e6ee';
-  ctx.fillText('LAP RIFT', VIEW.w / 2 + 4, 122);
+  ctx.fillRect(0, 130, VIEW.w, 5);
+  ctx.textAlign = 'center';
+  ctx.font = '900 68px system-ui, sans-serif';
+  ctx.fillStyle = '#22e6ee';
+  ctx.fillText('LAP RIFT', VIEW.w / 2 + 3, 72);
   ctx.fillStyle = '#ffffff';
-  ctx.fillText('LAP RIFT', VIEW.w / 2, 116);
-  ctx.font = '800 31px system-ui, sans-serif';
+  ctx.fillText('LAP RIFT', VIEW.w / 2, 68);
+  ctx.font = '800 28px system-ui, sans-serif';
   ctx.fillStyle = '#ffd23f';
-  ctx.fillText('Race your own ghost. Beat last lap, steal the boost.', VIEW.w / 2, 168);
-  ctx.font = '700 23px system-ui, sans-serif';
-  ctx.fillStyle = '#d9fbff';
-  ctx.fillText('8 karts · 3 laps · items · drift · RIFT rings', VIEW.w / 2, 206);
+  ctx.fillText('YOU vs YOUR LAST LAP', VIEW.w / 2, 116);
+  // Lap counter chip: the five elements stay named on the cover.
+  panel(ctx, 22, 148, 196, 58);
+  ctx.fillStyle = '#8be9fd'; ctx.font = '800 18px system-ui, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('LAP', 42, 184);
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 36px system-ui, sans-serif';
+  ctx.fillText('1/3', 104, 190);
+  ctx.textAlign = 'center';
 
-  panel(ctx, VIEW.w / 2 - 430, VIEW.h - 168, 860, 140);
-  ctx.fillStyle = '#ffffff'; ctx.font = '800 26px system-ui, sans-serif';
-  ctx.fillText('WASD / Arrows — drive      SHIFT — drift      SPACE — use item', VIEW.w / 2, VIEW.h - 112);
-  ctx.fillStyle = '#aef7ff'; ctx.font = '700 22px system-ui, sans-serif';
-  ctx.fillText('Cyan GHOST replays your previous lap · RIFT rings give BOOST', VIEW.w / 2, VIEW.h - 74);
-  if (Math.sin(t * 3.4) > -0.25) {
-    ctx.fillStyle = '#ffd23f'; ctx.font = '900 30px system-ui, sans-serif';
-    ctx.fillText('▶  CLICK or press ENTER to race', VIEW.w / 2, VIEW.h - 38);
-  }
+  // One tutorial line along the bottom, nothing more.
+  panel(ctx, VIEW.w / 2 - 560, VIEW.h - 66, 1120, 52, 'rgba(8,60,70,0.92)');
+  ctx.fillStyle = '#ffffff'; ctx.font = '800 24px system-ui, sans-serif';
+  const blink = Math.sin(t * 3.4) > -0.25;
+  ctx.fillText(blink
+    ? 'WASD drive · SHIFT drift · SPACE item · ? crates = items · ENTER to race'
+    : 'WASD drive · SHIFT drift · SPACE item · RIFT rings = BOOST',
+  VIEW.w / 2, VIEW.h - 32);
 }
 
 export function drawCountdown(ctx, race) {
