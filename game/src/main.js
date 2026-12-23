@@ -1,9 +1,9 @@
 // main.js — LAP RIFT race loop: title, countdown, race, ghost, results.
 // The hook: a cyan ghost replays your previous lap; beat it, steal the boost.
 import { TRACK_LEN, pointAt } from './track.js';
-import { makeKart, stepKart, aiInput, sortPositions, angleLerp } from './kart.js';
+import { makeKart, stepKart, aiInput, sortPositions } from './kart.js';
 import { stepPickups, stepProjectiles, useItem } from './items.js';
-import { drawWorld, VIEW } from './render.js';
+import { drawWorld } from './render.js';
 import { drawHud, drawTitle, drawCountdown, drawResults } from './hud.js';
 import { initInput, playerInput, endFrame, wasPressed } from './input.js';
 import { initAudio, engineSound, sfx } from './audio.js';
@@ -27,7 +27,8 @@ let ghostClock = 0;
 let lastCount = 4;
 
 function resetRace() {
-  race.karts = Array.from({ length: 8 }, (_, i) => makeKart(i));
+  race.karts = [];
+  for (let i = 0; i < 8; i++) race.karts.push(makeKart(i));
   race.rockets = []; race.oils = []; race.particles = []; race.events = [];
   race.time = 0; race.countdown = 3.6; race.banner = null;
   race.ghostPose = null; race.ghostDelta = null; race.results = [];

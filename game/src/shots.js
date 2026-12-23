@@ -35,19 +35,21 @@ export function stageShot(name, race, cam, helpers) {
     // Hero frame: player and ghost side by side at the line, the full
     // 4x2 grid behind them, a ? crate ahead. Camera tight and low.
     race.state = 'title';
+    // Lap 2 at the line: the ghost replays lap 1, so the cover state
+    // itself is lap 2 (progress one full lap in), never lap 1 + ghost.
     race.karts.slice(1).forEach((k, i) => {
       const row = Math.floor(i / 2), col = i % 2;
-      place(k, -158 - row * 80, col === 0 ? -52 : 52, 0);
-      k.boost = 0;
+      place(k, TRACK_LEN - 158 - row * 80, col === 0 ? -52 : 52, 0);
+      k.boost = 0; k.lap = 2;
     });
-    place(p, -72, -52, 0); p.boost = 1;
-    ghostAt(-72, 52);
+    place(p, TRACK_LEN - 72, -52, 0); p.boost = 1; p.lap = 2;
+    ghostAt(TRACK_LEN - 72, 52);
     race.ghostPose.label = 'GHOST = YOUR LAST LAP';
     race.ghostPose.labelScale = 0.62;
     const crate = CRATE_ROWS[0];
     const cp = pointAt(64, -74);
     crate.x = cp.x; crate.y = cp.y; crate.taken = 0;
-    const c = pointAt(-96, 0);
+    const c = pointAt(TRACK_LEN - 96, 0);
     cam.x = c.x; cam.y = c.y; cam.zoom = 1.62;
   } else if (name === 'race') {
     // Lap 2 chase: ghost alone ahead-right, RIFT ring clear of the

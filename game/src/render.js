@@ -1,6 +1,6 @@
 // render.js — close follow camera, circuit, karts, ghost, effects.
 // The camera stays tight so the player kart and cyan ghost read at thumbnail size.
-import { SAMPLES, SCENERY, RIFT_RINGS, CRATE_ROWS, ROAD_HALF, WORLD, pointAt } from './track.js';
+import { SAMPLES, SCENERY, RIFT_RINGS, CRATE_ROWS, ROAD_HALF, pointAt } from './track.js';
 
 export const VIEW = { w: 1280, h: 720 };
 
@@ -201,7 +201,7 @@ export function drawKart(ctx, k, t, ghost) {
       ctx.globalAlpha = 0.30 - i * 0.038;
       ctx.strokeStyle = '#aef7ff'; ctx.lineWidth = 3;
       ctx.setLineDash([10, 7]);
-      rr(ctx, -32, -20, 64, 40, 14); ctx.stroke();
+      rr(ctx, -34, -21, 68, 42, 15); ctx.stroke();
       ctx.restore();
     }
   }
@@ -230,7 +230,7 @@ export function drawKart(ctx, k, t, ghost) {
   }
   // Wheels
   ctx.fillStyle = '#171a21';
-  for (const [wx, wy] of [[20, -24], [20, 24], [-20, -25], [-20, 25]]) {
+  for (const [wx, wy] of [[22, -26], [22, 26], [-22, -27], [-22, 27]]) {
     ctx.save(); ctx.translate(wx, wy);
     if (wx > 0) ctx.rotate((k.steerVis || 0) * 0.45);
     rr(ctx, -11, -7, 22, 14, 5); ctx.fill();
@@ -241,32 +241,31 @@ export function drawKart(ctx, k, t, ghost) {
   // Body
   const body = ghost ? '#22e6ee' : k.color;
   const dark = ghost ? '#0e7c86' : k.dark;
-  ctx.fillStyle = dark; rr(ctx, -34, -22, 68, 44, 15); ctx.fill();
-  ctx.fillStyle = body; rr(ctx, -32, -20, 64, 40, 14); ctx.fill();
+  ctx.fillStyle = dark; rr(ctx, -36, -23, 72, 46, 16); ctx.fill();
+  ctx.fillStyle = body; rr(ctx, -34, -21, 68, 42, 15); ctx.fill();
   if (ghost) { // white dashed outline: the only dashed object on track
     ctx.globalAlpha = 0.95;
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
     ctx.setLineDash([9, 6]);
-    rr(ctx, -32, -20, 64, 40, 14); ctx.stroke();
+    rr(ctx, -34, -21, 68, 42, 15); ctx.stroke();
     ctx.setLineDash([]);
     ctx.globalAlpha = 0.42;
   }
-  ctx.fillStyle = 'rgba(255,255,255,0.5)'; rr(ctx, 8, -16, 24, 12, 6); ctx.fill(); // nose shine
-  ctx.fillStyle = dark; rr(ctx, -40, -26, 12, 52, 5); ctx.fill();                 // spoiler
-  ctx.fillStyle = '#23262e'; rr(ctx, -16, -17, 32, 34, 9); ctx.fill();           // seat
+  ctx.fillStyle = 'rgba(255,255,255,0.5)'; rr(ctx, 10, -17, 24, 12, 6); ctx.fill(); // nose shine
+  ctx.fillStyle = dark; rr(ctx, -42, -27, 12, 54, 5); ctx.fill();                 // spoiler
+  ctx.fillStyle = '#2e3340'; rr(ctx, -17, -12, 28, 24, 8); ctx.fill();           // seat
   if (!ghost) {
-    // Driver helmet in body colour with a white stripe: no eyeball.
-    ctx.fillStyle = dark;
-    ctx.beginPath(); ctx.arc(-6, 0, 10, 0, 7); ctx.fill();
-    ctx.fillStyle = '#f8f7ff';
-    ctx.fillRect(-14, -3, 16, 6);
-    ctx.fillStyle = '#14161c'; rr(ctx, -1, -6, 12, 6, 3); ctx.fill();            // visor slit
-    // Number roundel, dark disc so it never pairs with the helmet.
-    ctx.fillStyle = '#14161c';
-    ctx.beginPath(); ctx.arc(20, 0, 10, 0, 7); ctx.fill();
+    // Small helmet in body colour, visor as a band across its front
+    // edge (kart forward is +x): a driver, never a white eyeball.
+    ctx.fillStyle = body;
+    ctx.beginPath(); ctx.arc(-7, 0, 8, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#14161c'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = '#14161c'; rr(ctx, -2, -6, 5, 12, 2); ctx.fill();            // visor band
+    // Rectangular number plate on the nose, not a second disc.
+    ctx.fillStyle = '#14161c'; rr(ctx, 13, -10, 17, 20, 4); ctx.fill();
     ctx.fillStyle = '#f8f7ff';
     ctx.font = '900 13px system-ui, sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(String((k.i ?? 0) + 1), 20, 5);
+    ctx.fillText(String((k.i ?? 0) + 1), 21.5, 5);
   }
   ctx.restore();
 

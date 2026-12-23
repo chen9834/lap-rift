@@ -51,7 +51,7 @@ export function drawHud(ctx, race, t) {
   if (showTutorial) {
     panel(ctx, VIEW.w / 2 - 470, VIEW.h - 74, 940, 54, 'rgba(8,60,70,0.88)');
     ctx.fillStyle = '#d9fbff'; ctx.font = '800 24px system-ui, sans-serif';
-    ctx.fillText('WASD drive · SHIFT drift · SPACE item · chase the cyan GHOST, hit RIFT rings = BOOST', VIEW.w / 2, VIEW.h - 39);
+    ctx.fillText('WASD drive · SHIFT drift · SPACE item · LAP 1 sets your GHOST, then chase it · RIFT rings = BOOST', VIEW.w / 2, VIEW.h - 39);
   }
   if (race.banner && race.banner.until > t) drawBanner(ctx, race.banner.text, race.banner.color);
 }
@@ -149,12 +149,15 @@ export function drawTitle(ctx, race, t) {
   ctx.fillStyle = '#ffd23f';
   ctx.fillText('YOU vs YOUR LAST LAP', VIEW.w / 2, 116);
   // Lap counter chip: the five elements stay named on the cover.
+  // A ghost only exists from lap 2 (it replays the previous lap), so
+  // whenever one is on screen the counter must read at least 2/3.
+  const lapShown = Math.min(race.laps, Math.max(race.karts[0].lap || 1, race.ghostPose ? 2 : 1));
   panel(ctx, 22, 148, 196, 58);
   ctx.fillStyle = '#8be9fd'; ctx.font = '800 18px system-ui, sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText('LAP', 42, 184);
   ctx.fillStyle = '#ffffff'; ctx.font = '900 36px system-ui, sans-serif';
-  ctx.fillText('1/3', 104, 190);
+  ctx.fillText(`${lapShown}/${race.laps}`, 104, 190);
   ctx.textAlign = 'center';
 
   // One tutorial line along the bottom, nothing more.
@@ -177,7 +180,7 @@ export function drawCountdown(ctx, race) {
   ctx.fillText(n > 0 ? String(n) : 'GO!', VIEW.w / 2, 368);
   ctx.font = '800 27px system-ui, sans-serif';
   ctx.fillStyle = '#ffffff';
-  ctx.fillText('Hold W to launch · chase the cyan GHOST', VIEW.w / 2, 486);
+  ctx.fillText('Hold W to launch · LAP 1 sets your GHOST, then chase it', VIEW.w / 2, 486);
 }
 
 export function drawResults(ctx, race) {
